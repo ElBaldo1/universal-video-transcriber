@@ -1,0 +1,45 @@
+
+# --- Python environment ---
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+*.egg-info/
+
+# --- OS / Editor files ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- Audio and video recordings ---
+*.mp4
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.flac
+*.mov
+*.avi
+
+# --- Whisper output and transcripts ---
+transcripts/
+*.txt
+*.vtt
+*.srt
+*.json
+*.tsv
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*.bak
+*.old
+
+# --- Cache directories ---
+.cache/
+whisper_cache/
