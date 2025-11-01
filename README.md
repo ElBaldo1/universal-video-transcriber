@@ -93,4 +93,11 @@ lecture-transcriber/
 
 ## 📄 License
 
-MIT License — free for educational and personal use.
+## 🧾 License
+
+This project is released under the **MIT License (© 2025 Baldari.dev)**.  
+It uses external open-source components:
+- [OpenAI Whisper](https://github.com/openai/whisper) — MIT License  
+- [PyTorch](https://pytorch.org/) — BSD License  
+
+See the [LICENSE](./LICENSE) file for details.
