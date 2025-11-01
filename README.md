@@ -1,4 +1,4 @@
-# 🎓 Whisper Lecture Transcriber
+# Whisper Lecture Transcriber
 
 A lightweight, fully local tool to **transcribe university lectures** (audio or video) into clean text using [OpenAI Whisper](https://github.com/openai/whisper).
 
@@ -10,7 +10,7 @@ The workflow is automated:
 
 ---
 
-## ⚙️ 1. Setup Environment
+## 1. Setup Environment
 
 Run this command once to prepare everything:
 
@@ -25,7 +25,7 @@ It will:
 
 ---
 
-## 🎧 2. Transcribe a Lecture
+## 2. Transcribe a Lecture
 
 After setup, run the transcription script:
 
@@ -47,7 +47,7 @@ transcripts/critical_rasd_lab_review.txt
 
 ---
 
-## 🗂 Project Structure
+## Project Structure
 
 ```
 lecture-transcriber/
@@ -61,7 +61,7 @@ lecture-transcriber/
 
 ---
 
-## 💡 Notes
+## Notes
 
 - Works on **macOS** and **Linux** (Windows users can run via WSL).
 - Supported input formats: `.mp4`, `.mp3`, `.m4a`, `.wav`, `.ogg`, etc.
@@ -78,7 +78,7 @@ lecture-transcriber/
 
 ---
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 **Q:** “File not found” error  
 ➡ Ensure the file is in the same folder as `transcribe.sh` and use the full name with extension.
@@ -91,7 +91,7 @@ lecture-transcriber/
 
 ---
 
-## 🧾 License
+## License
 
 This project is released under the **MIT License (© 2025 Baldari.dev)**.  
 It uses external open-source components:
