@@ -91,8 +91,6 @@ lecture-transcriber/
 
 ---
 
-## 📄 License
-
 ## 🧾 License
 
 This project is released under the **MIT License (© 2025 Baldari.dev)**.  
