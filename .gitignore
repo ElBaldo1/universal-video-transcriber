@@ -29,6 +29,7 @@ Thumbs.db
 # --- Whisper output and transcripts ---
 transcripts/
 *.txt
+!requirements.txt
 *.vtt
 *.srt
 *.json
