@@ -1,37 +1,52 @@
 #!/bin/bash
-# Universal Whisper transcription launcher
-# Works on macOS and Linux
-# Prompts for input file and automatically activates the local venv
+# ==========================================================
+#  transcribe.sh
+#  Universal Whisper transcription launcher (macOS / Linux)
+# ==========================================================
 
-# Get the directory where this script is located
+set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR"
 
-# Check if the virtual environment exists
-if [ ! -d "$SCRIPT_DIR/venv" ]; then
-  echo "❌ Virtual environment not found at $SCRIPT_DIR/venv"
-  echo "Please create one with: python3 -m venv venv && source venv/bin/activate && pip install openai-whisper"
+# 1. Check for virtual environment
+if [ ! -d "venv" ]; then
+  echo "❌ Virtual environment not found. Please run ./setup.sh first."
   exit 1
 fi
 
-# Activate the virtual environment
-source "$SCRIPT_DIR/venv/bin/activate"
+# 2. Activate venv
+source venv/bin/activate
 
-# Ask for the file to transcribe
-read -p "Enter the name of the audio/video file to transcribe (e.g., rasd.mp4): " FILE
+# 3. Check for ffmpeg
+if ! command -v ffmpeg &> /dev/null; then
+  echo "❌ ffmpeg not found."
+  echo "Please install it with 'brew install ffmpeg' (macOS) or 'sudo apt install ffmpeg' (Linux)."
+  deactivate
+  exit 1
+fi
 
-# Check if the file exists
-if [ ! -f "$SCRIPT_DIR/$FILE" ]; then
+# 4. Ask for the file to transcribe
+read -p "Enter the name of the audio/video file to transcribe (e.g., lecture_admin_law.mp4): " FILE
+
+if [ ! -f "$FILE" ]; then
   echo "❌ File not found: $FILE"
   deactivate
   exit 1
 fi
 
-# Run Whisper
+# 5. Create transcripts directory
+mkdir -p transcripts
+
+# 6. Run Whisper
 echo "🎧 Transcribing $FILE ..."
-whisper "$SCRIPT_DIR/$FILE" --model small --language en --output_format txt
+whisper "$FILE" \
+  --model small \
+  --language en \
+  --output_format txt \
+  --output_dir transcripts
 
 echo "✅ Transcription completed."
-echo "📄 Output file: ${FILE%.*}.txt"
+echo "📄 Output file: transcripts/${FILE%.*}.txt"
 
-# Deactivate the virtual environment
+# 7. Deactivate venv
 deactivate

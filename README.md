@@ -1,12 +1,12 @@
 # Whisper Lecture Transcriber
 
-A lightweight, fully local tool to **transcribe university lectures** (audio or video) into clean text using [OpenAI Whisper](https://github.com/openai/whisper).
+A lightweight, fully local tool to **transcribe university lectures or seminars** (audio or video) into clean, editable text using [OpenAI Whisper](https://github.com/openai/whisper).
 
-The workflow is automated:
-- Creates a virtual environment
-- Installs all dependencies
-- Transcribes any lecture file you choose
-- Saves the transcript in a `transcripts/` folder
+The process is fully automated:
+- Sets up a Python virtual environment  
+- Installs all dependencies  
+- Transcribes any lecture file you provide  
+- Saves the transcript automatically in the `transcripts/` folder  
 
 ---
 
@@ -21,28 +21,28 @@ bash setup.sh
 It will:
 - Create a Python virtual environment (`venv/`)
 - Install `openai-whisper`, `torch`, and `torchaudio`
-- Verify that Python is available
+- Verify that Python is properly available
 
 ---
 
 ## 2. Transcribe a Lecture
 
-After setup, run the transcription script:
+After setup, start the transcription process:
 
 ```bash
 bash transcribe.sh
 ```
 
-When prompted, enter your file name (including extension):
+When prompted, type the name of your audio or video file (it must be in the same folder as the script):
 
 ```
-Enter the name of the lecture file to transcribe (e.g., rasd_lecture.mp4): critical_rasd_lab_review.mp4
+Enter the name of the lecture file to transcribe (e.g., administrative_law_lecture.mp4): administrative_law_lecture.mp4
 ```
 
-Whisper will process the audio/video and generate a text file:
+Whisper will process the file and generate a transcript in:
 
 ```
-transcripts/critical_rasd_lab_review.txt
+transcripts/administrative_law_lecture.txt
 ```
 
 ---
@@ -51,22 +51,30 @@ transcripts/critical_rasd_lab_review.txt
 
 ```
 lecture-transcriber/
-├── setup.sh           # Creates venv and installs dependencies
+├── setup.sh           # Creates virtual environment and installs dependencies
 ├── transcribe.sh      # Runs Whisper transcription
-├── requirements.txt   # Required Python packages
-├── transcripts/       # Auto-created for transcripts
+├── requirements.txt   # Python dependencies
+├── transcripts/       # Folder for generated transcripts
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Notes
+## Supported File Formats
 
-- Works on **macOS** and **Linux** (Windows users can run via WSL).
-- Supported input formats: `.mp4`, `.mp3`, `.m4a`, `.wav`, `.ogg`, etc.
-- Default model: `small` (fast, accurate for English).
-- To increase accuracy, edit `transcribe.sh` and replace:
+Whisper accepts all major **audio and video formats**, including:
+
+```
+.mp3, .mp4, .m4a, .wav, .ogg, .flac, .webm, .aac, .wma, .mkv
+```
+
+---
+
+## Model and Performance
+
+- Default model: `small` (fast and accurate for English)
+- To improve accuracy, edit `transcribe.sh` and replace:
   ```bash
   --model small
   ```
@@ -74,28 +82,29 @@ lecture-transcriber/
   ```bash
   --model medium
   ```
-- Requires **Python 3.9+**.
+- Models available: `tiny`, `base`, `small`, `medium`, `large`
+- Requires **Python 3.9+**
 
 ---
 
 ## Troubleshooting
 
-**Q:** “File not found” error  
-➡ Ensure the file is in the same folder as `transcribe.sh` and use the full name with extension.
+**Q:** “File not found”  
+➡ Make sure the file is in the same directory as `transcribe.sh` and that you typed the full name with the extension.
 
 **Q:** “Virtual environment not found”  
-➡ Run `bash setup.sh` again to rebuild it.
+➡ Run `bash setup.sh` again to recreate it.
 
-**Q:** Slow transcription?  
-➡ Use smaller models (`tiny`, `base`) for faster results.
+**Q:** Transcription too slow  
+➡ Try using a smaller model (`tiny` or `base`) for faster processing.
 
 ---
 
 ## License
 
 This project is released under the **MIT License (© 2025 Baldari.dev)**.  
-It uses external open-source components:
+It uses open-source components:
 - [OpenAI Whisper](https://github.com/openai/whisper) — MIT License  
 - [PyTorch](https://pytorch.org/) — BSD License  
 
-See the [LICENSE](./LICENSE) file for details.
+See the [LICENSE](./LICENSE) file for full details.
