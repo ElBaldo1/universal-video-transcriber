@@ -35,6 +35,7 @@ if [ ! -f "$FILE" ]; then
 fi
 
 # 5. Ask for the language of the file
+echo "-------------------------------"
 echo "Select the language of the file:"
 echo "EN = English"
 echo "IT = Italian"
